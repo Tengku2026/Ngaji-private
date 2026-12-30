@@ -37,4 +37,139 @@ textarea{min-height:76px;resize:vertical}
 .pk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .pk b{display:block}
 .pk small{color:var(--muted)}
-.pk .hrg{font-weight:800;font-size:18px;text-align:right;white
+.pk .hrg{font-weight:800;font-size:18px;text-align:right;white-space:nowrap}
+.pk .hrg small{display:block;font-weight:400;font-size:12px}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:6px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.slots b{display:block;font-size:14px}
+.slots small{color:var(--muted);font-size:11px;line-height:1.3;display:block}
+.num{text-align:center;margin-top:12px}
+footer{text-align:center;color:#9fc0b3;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<p class="bis" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
+<h1>Ngaji privat bersama Ustadz Mahlil</h1>
+<p>Belajar membaca Al-Qur'an dan menghafal dengan pendampingan satu per satu, dari rumah.</p>
+</header>
+
+<section class="card">
+<h2>Yang kamu dapat</h2>
+<ul>
+<li><b>Tahsin:</b> memperbaiki bacaan, makhraj huruf dan tajwid.</li>
+<li><b>Tahfizh:</b> menambah dan menjaga hafalan dengan setoran rutin.</li>
+<li><b>Online:</b> lewat Zoom atau Google Meet, jadi bisa dari mana saja.</li>
+<li><b>Terbuka untuk umum:</b> pemula sampai yang sudah lancar.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Tentang pengajar</h2>
+<p style="margin:0">Ustadz Mahlil mengajar Bahasa Arab dan Tahfizh di SMA Islam Al Azhar 33 Jatimakmur, dan lulusan Pendidikan Bahasa Arab Universitas Negeri Jakarta.</p>
+</section>
+
+<section class="card">
+<h2>Jadwal belajar</h2>
+<p class="muted" style="margin:0 0 12px">Tersedia hari <b>Sabtu dan Minggu</b>, pilih satu dari tiga waktu ini. Jam persisnya disepakati bersama sesuai kota kamu.</p>
+<div class="slots">
+<div><b>Ba'da Dzuhur</b><small>setelah shalat Dzuhur</small></div>
+<div><b>Ba'da Ashar</b><small>setelah shalat Ashar</small></div>
+<div><b>Ba'da Isya</b><small>setelah shalat Isya</small></div>
+</div>
+<p class="muted" style="margin:10px 0 0">Paket Reguler: 1 hari per minggu. Paket Intensif: Sabtu dan Minggu.</p>
+</section>
+
+<section class="card">
+<h2>Paket dan biaya</h2>
+<p class="muted" style="margin:0 0 12px">Satu sesi 60 menit lewat Zoom atau Google Meet. Maksimal 2 kali seminggu. Belajar ramean (2 sampai 5 orang) biayanya lebih hemat, dan tiap peserta membayar sendiri-sendiri.</p>
+<div class="tabs" role="group" aria-label="Jenis kelas">
+<button type="button" id="t-solo" aria-pressed="true">Sendiri</button>
+<button type="button" id="t-grup" aria-pressed="false">Ramean</button>
+</div>
+<div class="pk"><div><b>Sesi percobaan</b><small>1 pertemuan. Dipotong dari paket jika lanjut.</small></div><div class="hrg"><span data-h="100000">Rp 100.000</span><small data-u>per sesi</small></div></div>
+<div class="pk"><div><b>Paket Reguler</b><small>4 pertemuan per bulan, 1x seminggu</small></div><div class="hrg"><span data-h="400000">Rp 400.000</span><small data-u>per bulan</small></div></div>
+<div class="pk"><div><b>Paket Intensif<span class="tag">HEMAT</span></b><small>8 pertemuan per bulan, 2x seminggu</small></div><div class="hrg"><span data-h="720000">Rp 720.000</span><small data-u>per bulan</small></div></div>
+<p class="muted" style="margin:10px 0 0">Pembayaran di awal bulan. Jadwal ditentukan bersama. Jadwal ulang maksimal 3 jam sebelum sesi, dan sesi yang tertinggal bisa diganti dalam bulan yang sama.</p>
+</section>
+
+<section class="card">
+<h2>Daftar lewat WhatsApp</h2>
+<p class="muted" style="margin:0">Isi singkat di bawah, lalu tombol hijau membuka WhatsApp dengan pesan yang sudah siap kirim. Jadwal disepakati bersama lewat WhatsApp.</p>
+<label for="nama">Nama</label>
+<input id="nama" autocomplete="name" placeholder="Nama kamu">
+<label for="paket">Paket</label>
+<select id="paket">
+<option value="Sesi percobaan">Sesi percobaan</option>
+<option value="Paket Reguler (4x/bulan)" selected>Paket Reguler (4x per bulan)</option>
+<option value="Paket Intensif (8x/bulan)">Paket Intensif (8x per bulan)</option>
+</select>
+<label for="jenis">Belajar</label>
+<select id="jenis">
+<option value="sendiri" selected>Sendiri</option>
+<option value="ramean">Ramean (bersama teman atau keluarga)</option>
+</select>
+<label for="jml" id="jml-l" hidden>Jumlah peserta (2 sampai 5 orang)</label>
+<input id="jml" type="number" min="2" max="5" value="2" hidden>
+<label for="hari">Hari yang diinginkan</label>
+<select id="hari">
+<option value="Sabtu">Sabtu</option>
+<option value="Minggu">Minggu</option>
+<option value="Sabtu dan Minggu">Sabtu dan Minggu (untuk Intensif)</option>
+</select>
+<label for="waktu">Waktu</label>
+<select id="waktu">
+<option value="ba'da Dzuhur">Ba'da Dzuhur</option>
+<option value="ba'da Ashar" selected>Ba'da Ashar</option>
+<option value="ba'da Isya">Ba'da Isya</option>
+</select>
+<label for="level">Kemampuan membaca saat ini</label>
+<select id="level">
+<option value="belum bisa membaca huruf hijaiyah">Belum bisa membaca</option>
+<option value="masih terbata-bata" selected>Masih terbata-bata</option>
+<option value="sudah lancar, ingin memperbaiki tajwid">Sudah lancar, ingin perbaiki tajwid</option>
+<option value="ingin menghafal Al-Qur'an">Ingin mulai menghafal</option>
+</select>
+<label for="tujuan">Catatan (boleh dikosongkan)</label>
+<textarea id="tujuan" placeholder="Contoh: pilih waktu malam, belajar untuk anak, dst."></textarea>
+<a id="wa" class="btn" href="#" target="_blank" rel="noopener" aria-disabled="true">Daftar sekarang</a>
+<p class="num muted">Atau hubungi langsung: <b>0815-1780-5426</b></p>
+</section>
+
+<footer>Titik Temu untuk belajar Al-Qur'an</footer>
+</main>
+
+<script>
+const NO='6281517805426',$=i=>document.getElementById(i);
+function update(){
+  const n=$('nama').value.trim(),a=$('wa');
+  const jml=Math.min(5,Math.max(2,+$('jml').value||2));
+  let t="Assalamu'alaikum Ustadz Mahlil, saya ingin mendaftar ngaji privat online.\n";
+  t+="Nama: "+(n||"...")+"\nPaket: "+$('paket').value+", belajar "+($('jenis').value==='sendiri'?'sendiri':'ramean ('+jml+' orang)')+"\nJadwal: "+$('hari').value+", "+$('waktu').value+"\nKemampuan saat ini: "+$('level').value;
+  const c=$('tujuan').value.trim(); if(c) t+="\nCatatan: "+c;
+  t+="\nMohon konfirmasi jadwalnya. Jazakallahu khairan.";
+  a.href='https://wa.me/'+NO+'?text='+encodeURIComponent(t);
+  a.setAttribute('aria-disabled',n?'false':'true');
+}
+['nama','level','tujuan','paket','jenis','jml','hari','waktu'].forEach(i=>$(i).addEventListener('input',update));
+const F={solo:1,grup:.8};let mode='solo';
+function harga(){
+  document.querySelectorAll('[data-h]').forEach(e=>{e.textContent='Rp '+Math.round(+e.dataset.h*F[mode]).toLocaleString('id-ID')});
+  document.querySelectorAll('[data-u]').forEach((e,i)=>{e.textContent=(i?'per bulan':'per sesi')+(mode==='grup'?' per orang':'')});
+  $('t-solo').setAttribute('aria-pressed',String(mode==='solo'));
+  $('t-grup').setAttribute('aria-pressed',String(mode==='grup'));
+}
+function jenis(){
+  const g=$('jenis').value!=='sendiri';
+  $('jml').hidden=!g;$('jml-l').hidden=!g;
+  mode=g?'grup':'solo';harga();update();
+}
+$('t-solo').onclick=()=>{$('jenis').value='sendiri';jenis()};
+$('t-grup').onclick=()=>{$('jenis').value='ramean';jenis()};
+$('jenis').addEventListener('change',jenis);
+update();
+</script>
+</body>
+</html>
